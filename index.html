@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>合同会社愛グローバル | Ai Global LLC</title>
+  <meta name="description" content="合同会社愛グローバルは、中古OA機器のグローバル貿易と映像撮影・編集事業を通じて、世界と心をつなぎます。">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===========================
+       リセット & ベース
+    =========================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --color-bg:        #080c14;
+      --color-bg-2:      #0d1220;
+      --color-bg-card:   #111827;
+      --color-border:    rgba(255,255,255,0.07);
+      --color-border-2:  rgba(255,255,255,0.12);
+      --color-text:      #e2e8f0;
+      --color-muted:     #64748b;
+      --color-white:     #ffffff;
+      --color-rose:      #f43f5e;
+      --color-rose-dark: #be123c;
+      --color-indigo:    #6366f1;
+      --color-indigo-dark: #4338ca;
+      --color-teal:      #14b8a6;
+      --grad-brand:      linear-gradient(135deg, #f43f5e 0%, #a855f7 50%, #6366f1 100%);
+      --grad-brand-h:    linear-gradient(135deg, #fb7185 0%, #c084fc 50%, #818cf8 100%);
+      --font-sans:       'Noto Sans JP', 'Montserrat', sans-serif;
+      --font-serif:      'Playfair Display', serif;
+      --font-mono:       'Montserrat', monospace;
+      --radius-sm:       8px;
+      --radius-md:       14px;
+      --radius-lg:       24px;
+      --radius-xl:       32px;
+      --transition:      0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* ===========================
+       スクロールバー
+    =========================== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--color-bg); }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+    /* ===========================
+       ユーティリティ
+    =========================== */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-rose);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-label--indigo {
+      color: var(--color-indigo);
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 800;
+      color: var(--color-white);
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .section-divider {
+      width: 48px;
+      height: 3px;
+      background: var(--grad-brand);
+      border-radius: 2px;
+      margin-top: 1rem;
+    }
+
+    .grad-text {
+      background: var(--grad-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ===========================
+       アニメーション
+    =========================== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatBlob {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33%       { transform: translate(20px, -20px) scale(1.05); }
+      66%       { transform: translate(-15px, 15px) scale(0.97); }
+    }
+
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(6px); }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ===========================
+       ヘッダー / ナビゲーション
+    =========================== */
+    #header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 0 2rem;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background var(--transition), backdrop-filter var(--transition), box-shadow var(--transition);
+    }
+
+    #header.scrolled {
+      background: rgba(8, 12, 20, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 1px 0 var(--color-border);
+    }
+
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+    }
+
+    .logo-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--grad-brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 20px rgba(244, 63, 94, 0.3);
+    }
+
+    .logo-mark span {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.05em;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-text strong {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--color-white);
+      letter-spacing: 0.05em;
+    }
+
+    .logo-text small {
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .header-nav a {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      transition: color var(--transition);
+      position: relative;
+    }
+
+    .header-nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--color-rose);
+      transition: width var(--transition);
+    }
+
+    .header-nav a:hover {
+      color: var(--color-white);
+    }
+
+    .header-nav a:hover::after {
+      width: 100%;
+    }
+
+    /* ハンバーガーメニュー */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--color-white);
+      border-radius: 2px;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* モバイルメニュー */
+    #mobile-menu {
+      display: none;
+      position: fixed;
+      top: 72px;
+      left: 0;
+      width: 100%;
+      background: rgba(8, 12, 20, 0.97);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--color-border);
+      z-index: 99;
+      padding: 1.5rem 2rem 2rem;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    #mobile-menu.open {
+      display: flex;
+    }
+
+    #mobile-menu a {
+      display: block;
+      padding: 1rem 0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      border-bottom: 1px solid var(--color-border);
+      transition: color var(--transition);
+    }
+
+    #mobile-menu a:last-child {
+      border-bottom: none;
+    }
+
+    #mobile-menu a:hover {
+      color: var(--color-rose);
+    }
+
+    /* ===========================
+       ヒーローセクション
+    =========================== */
+    #hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7rem 2rem 5rem;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.25;
+      transform: scale(1.05);
+    }
+
+    .hero-bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(8,12,20,0.2) 0%,
+        rgba(8,12,20,0.6) 50%,
+        rgba(8,12,20,1) 100%
+      );
+    }
+
+    .hero-bg-overlay-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to right,
+        rgba(8,12,20,0.9) 0%,
+        rgba(8,12,20,0.4) 60%,
+        transparent 100%
+      );
+    }
+
+    /* 装飾ブロブ */
+    .hero-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-blob--1 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%);
+      top: 10%;
+      right: -5%;
+      animation: floatBlob 12s ease-in-out infinite;
+    }
+
+    .hero-blob--2 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(244,63,94,0.1) 0%, transparent 70%);
+      bottom: 15%;
+      left: 10%;
+      animation: floatBlob 15s ease-in-out infinite reverse;
+    }
+
+    /* グリッドライン装飾 */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      width: 100%;
+      animation: fadeInUp 1s ease-out both;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(12px);
+      padding: 0.45rem 1.1rem;
+      border-radius: 100px;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--color-rose);
+      animation: floatBlob 2s ease-in-out infinite;
+    }
+
+    .hero-badge span {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      font-weight: 900;
+      color: var(--color-white);
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title span {
+      display: inline;
+      white-space: nowrap;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.9rem, 2vw, 1.05rem);
+      color: rgba(255,255,255,0.55);
+      font-weight: 300;
+      max-width: 560px;
+      line-height: 1.9;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--color-white);
+      color: #0d1220;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.9rem 1.8rem;
+      border-radius: var(--radius-md);
+      transition: transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 4px 24px rgba(255,255,255,0.1);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(255,255,255,0.15);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--color-white);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.9rem 1.8rem;
+      border-radius: var(--radius-md);
+      backdrop-filter: blur(10px);
+      transition: transform var(--transition), background var(--transition), border-color var(--transition);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.25);
+    }
+
+    .btn-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* スクロールインジケーター */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      opacity: 0.5;
+      transition: opacity var(--transition);
+    }
+
+    .scroll-indicator:hover { opacity: 1; }
+
+    .scroll-indicator span {
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-text);
+    }
+
+    .scroll-mouse {
+      width: 22px;
+      height: 36px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 11px;
+      display: flex;
+      justify-content: center;
+      padding-top: 5px;
+    }
+
+    .scroll-mouse-dot {
+      width: 4px;
+      height: 7px;
+      background: rgba(255,255,255,0.5);
+      border-radius: 2px;
+      animation: scrollBounce 1.8s ease-in-out infinite;
+    }
+
+    /* ===========================
+       コンセプトセクション
+    =========================== */
+    #about {
+      padding: 7rem 2rem;
+      background: var(--color-bg);
+      border-top: 1px solid var(--color-border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #about::before {
+      content: '';
+      position: absolute;
+      top: -200px;
+      right: -200px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(99,102,241,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-text p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.55);
+      font-weight: 300;
+      line-height: 1.95;
+      margin-bottom: 1.25rem;
+    }
+
+    .about-text p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .about-quote {
+      margin-top: 2.5rem;
+      padding: 1.5rem 2rem;
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-left: 3px solid var(--color-rose);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .about-quote-name {
+      flex-shrink: 0;
+    }
+
+    .about-quote-name small {
+      display: block;
+      font-size: 0.65rem;
+      color: var(--color-muted);
+      margin-bottom: 0.3rem;
+      letter-spacing: 0.05em;
+    }
+
+    .about-quote-name strong {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--color-white);
+      letter-spacing: 0.1em;
+    }
+
+    .about-quote-phrase {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.85rem;
+      color: var(--color-muted);
+      text-align: right;
+    }
+
+    /* コンセプトビジュアル */
+    .about-visual {
+      position: relative;
+    }
+
+    .about-visual-card {
+      aspect-ratio: 1;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, rgba(99,102,241,0.08) 0%, rgba(244,63,94,0.08) 100%);
+      border: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-visual-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .about-visual-core {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .about-visual-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--grad-brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 8px 40px rgba(244,63,94,0.25);
+      transition: transform var(--transition);
+    }
+
+    .about-visual-card:hover .about-visual-icon {
+      transform: scale(1.08);
+    }
+
+    .about-visual-icon svg {
+      width: 36px;
+      height: 36px;
+      color: #fff;
+    }
+
+    .about-visual-core h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--color-white);
+      margin-bottom: 0.75rem;
+    }
+
+    .about-visual-core p {
+      font-size: 0.75rem;
+      color: var(--color-muted);
+      line-height: 1.8;
+    }
+
+    /* 装飾リング */
+    .about-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid var(--color-border);
+      pointer-events: none;
+    }
+
+    .about-ring--1 {
+      width: 200px;
+      height: 200px;
+      top: -40px;
+      right: -40px;
+      animation: spinSlow 30s linear infinite;
+    }
+
+    .about-ring--2 {
+      width: 120px;
+      height: 120px;
+      bottom: -20px;
+      left: -20px;
+      border-style: dashed;
+      animation: spinSlow 20s linear infinite reverse;
+    }
+
+    /* ===========================
+       事業セクション
+    =========================== */
+    #services {
+      padding: 7rem 2rem;
+      background: var(--color-bg-2);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .services-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 5rem;
+    }
+
+    .services-header .section-divider {
+      margin: 1rem auto 1.25rem;
+    }
+
+    .services-header p {
+      font-size: 0.85rem;
+      color: var(--color-muted);
+      line-height: 1.9;
+    }
+
+    /* 事業カード */
+    .service-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-bottom: 6rem;
+      padding-bottom: 6rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .service-block:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .service-block--reverse .service-text { order: 1; }
+    .service-block--reverse .service-visual { order: 2; }
+
+    .service-number {
+      font-family: var(--font-mono);
+      font-size: 4rem;
+      font-weight: 900;
+      color: rgba(255,255,255,0.04);
+      line-height: 1;
+      margin-bottom: -0.5rem;
+      letter-spacing: -0.05em;
+    }
+
+    .service-line-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .service-line {
+      width: 32px;
+      height: 2px;
+      border-radius: 1px;
+    }
+
+    .service-line--indigo { background: var(--color-indigo); }
+    .service-line--rose   { background: var(--color-rose); }
+
+    .service-tag {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .service-tag--indigo { color: var(--color-indigo); }
+    .service-tag--rose   { color: var(--color-rose); }
+
+    .service-title {
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      font-weight: 800;
+      color: var(--color-white);
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+      line-height: 1.3;
+    }
+
+    .service-desc {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.5);
+      font-weight: 300;
+      line-height: 1.95;
+      margin-bottom: 1.75rem;
+    }
+
+    .service-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .service-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.825rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.6;
+    }
+
+    .service-list-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .service-list-icon--indigo {
+      background: rgba(99,102,241,0.15);
+      color: var(--color-indigo);
+    }
+
+    .service-list-icon--rose {
+      background: rgba(244,63,94,0.15);
+      color: var(--color-rose);
+    }
+
+    .service-list-icon svg {
+      width: 11px;
+      height: 11px;
+    }
+
+    /* サービスビジュアル */
+    .service-visual {
+      position: relative;
+    }
+
+    .service-img-wrap {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      position: relative;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+    }
+
+    .service-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+
+    .service-img-wrap:hover img {
+      transform: scale(1.04);
+    }
+
+    .service-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(8,12,20,0.6) 0%, transparent 60%);
+    }
+
+    .service-img-badge {
+      position: absolute;
+      bottom: 1.25rem;
+      left: 1.25rem;
+      z-index: 2;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      padding: 0.4rem 0.9rem;
+      border-radius: 100px;
+      backdrop-filter: blur(12px);
+    }
+
+    .service-img-badge--indigo {
+      background: rgba(99,102,241,0.75);
+      color: #fff;
+    }
+
+    .service-img-badge--rose {
+      background: rgba(244,63,94,0.75);
+      color: #fff;
+    }
+
+    /* ===========================
+       強みセクション
+    =========================== */
+    #strengths {
+      padding: 7rem 2rem;
+      background: var(--color-bg);
+      border-top: 1px solid var(--color-border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #strengths::after {
+      content: '';
+      position: absolute;
+      bottom: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 400px;
+      background: radial-gradient(ellipse, rgba(244,63,94,0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .strengths-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 4.5rem;
+    }
+
+    .strengths-header .section-divider {
+      margin: 1rem auto 0;
+    }
+
+    .strengths-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .strength-card {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .strength-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--grad-brand);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .strength-card:hover {
+      border-color: var(--color-border-2);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+
+    .strength-card:hover::before {
+      opacity: 1;
+    }
+
+    .strength-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .strength-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .strength-icon--indigo {
+      background: rgba(99,102,241,0.12);
+      color: var(--color-indigo);
+    }
+
+    .strength-icon--rose {
+      background: rgba(244,63,94,0.12);
+      color: var(--color-rose);
+    }
+
+    .strength-icon--teal {
+      background: rgba(20,184,166,0.12);
+      color: var(--color-teal);
+    }
+
+    .strength-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--color-white);
+      margin-bottom: 0.875rem;
+      line-height: 1.4;
+    }
+
+    .strength-card p {
+      font-size: 0.8rem;
+      color: var(--color-muted);
+      line-height: 1.9;
+      font-weight: 300;
+    }
+
+    /* ===========================
+       企業概要セクション
+    =========================== */
+    #company {
+      padding: 7rem 2rem;
+      background: var(--color-bg-2);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .company-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 4rem;
+    }
+
+    .company-header .section-divider {
+      margin: 1rem auto 0;
+    }
+
+    .company-card {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.4);
+    }
+
+    .company-card-header {
+      padding: 2rem 2.5rem;
+      background: linear-gradient(135deg, rgba(99,102,241,0.1) 0%, rgba(8,12,20,0) 100%);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .company-card-header h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--color-white);
+      margin-bottom: 0.3rem;
+    }
+
+    .company-card-header p {
+      font-size: 0.75rem;
+      color: var(--color-muted);
+    }
+
+    .company-row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      padding: 1.25rem 2.5rem;
+      border-bottom: 1px solid var(--color-border);
+      transition: background var(--transition);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .company-row:last-child {
+      border-bottom: none;
+    }
+
+    .company-row:hover {
+      background: rgba(255,255,255,0.02);
+    }
+
+    .company-row-label {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.6);
+      padding-top: 0.1rem;
+    }
+
+    .company-row-label svg {
+      width: 14px;
+      height: 14px;
+      color: var(--color-rose);
+      flex-shrink: 0;
+    }
+
+    .company-row-value {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.7);
+      font-weight: 400;
+      line-height: 1.7;
+    }
+
+    .company-row-value strong {
+      color: var(--color-white);
+      font-weight: 600;
+    }
+
+    .company-biz-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .company-biz-item:last-child { margin-bottom: 0; }
+
+    .company-biz-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ===========================
+       フッター
+    =========================== */
+    #footer {
+      background: var(--color-bg);
+      border-top: 1px solid var(--color-border);
+      padding: 2.5rem 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .footer-logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--grad-brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-logo-mark span {
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .footer-logo strong {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--color-white);
+    }
+
+    .footer-copy {
+      font-size: 0.7rem;
+      color: var(--color-muted);
+    }
+
+    /* ===========================
+       レスポンシブ
+    =========================== */
+    @media (max-width: 900px) {
+      .header-nav { display: none; }
+      .hamburger  { display: flex; }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .about-visual { display: none; }
+
+      .service-block {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        margin-bottom: 4rem;
+        padding-bottom: 4rem;
+      }
+
+      .service-block--reverse .service-text { order: 2; }
+      .service-block--reverse .service-visual { order: 1; }
+
+      .strengths-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .company-row {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+        padding: 1.25rem 1.5rem;
+      }
+
+      .company-card-header { padding: 1.5rem; }
+
+      .hero-cta-group { flex-direction: column; }
+      .btn-primary, .btn-secondary { justify-content: center; }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 0 1.25rem; }
+      #hero { padding: 6rem 1.25rem 4rem; }
+      #about, #services, #strengths, #company { padding: 5rem 1.25rem; }
+      #footer { padding: 2rem 1.25rem; }
+      #header { padding: 0 1.25rem; }
+      #mobile-menu { padding: 1.25rem 1.25rem 1.75rem; }
+
+      .about-quote {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+
+      .about-quote-phrase { text-align: left; }
+
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===========================
+       ヘッダー
+  =========================== -->
+  <header id="header">
+    <a href="#" class="header-logo" aria-label="合同会社愛グローバル トップへ">
+      <div class="logo-mark">
+        <span>Ai</span>
+      </div>
+      <div class="logo-text">
+        <strong>合同会社愛グローバル</strong>
+        <small>Ai Global LLC</small>
+      </div>
+    </a>
+
+    <nav class="header-nav" aria-label="メインナビゲーション">
+      <a href="#about">Concept</a>
+      <a href="#services">Services</a>
+      <a href="#strengths">Strengths</a>
+      <a href="#company">Company</a>
+    </nav>
+
+    <button class="hamburger" id="hamburger" aria-label="メニューを開く" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- モバイルメニュー -->
+  <nav id="mobile-menu" aria-label="モバイルナビゲーション">
+    <a href="#about"     onclick="closeMobileMenu()">Concept</a>
+    <a href="#services"  onclick="closeMobileMenu()">Services</a>
+    <a href="#strengths" onclick="closeMobileMenu()">Strengths</a>
+    <a href="#company"   onclick="closeMobileMenu()">Company</a>
+  </nav>
+
+  <!-- ===========================
+       ヒーロー
+  =========================== -->
+  <section id="hero" aria-label="メインビジュアル">
+    <!-- 背景 -->
+    <div class="hero-bg">
+      <img
+        src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1920&q=80"
+        alt=""
+        loading="eager"
+        onerror="this.style.display='none'"
+      >
+      <div class="hero-bg-overlay"></div>
+      <div class="hero-bg-overlay-left"></div>
+    </div>
+
+    <!-- グリッド装飾 -->
+    <div class="hero-grid" aria-hidden="true"></div>
+
+    <!-- ブロブ装飾 -->
+    <div class="hero-blob hero-blob--1" aria-hidden="true"></div>
+    <div class="hero-blob hero-blob--2" aria-hidden="true"></div>
+
+    <!-- コンテンツ -->
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="hero-badge-dot" aria-hidden="true"></div>
+        <span>Ai Global Vision</span>
+      </div>
+
+      <h1 class="hero-title">
+        世界を循環する価値と、<br>
+        心を揺さぶる <span class="grad-text">映像テクノロジー</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        合同会社愛グローバルは、中古OA機器のグローバル貿易を通じた持続可能な社会の実現と、最先端の撮影・編集技術で届ける感動のメディアクリエイションを二大柱に、皆様のビジネスを加速させます。
+      </p>
+
+      <div class="hero-cta-group">
+        <a href="#services" class="btn-primary">
+          <!-- globe icon -->
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          貿易事業を見る
+        </a>
+        <a href="#service-creative" class="btn-secondary">
+          <!-- video icon -->
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+          映像事業を見る
+        </a>
+      </div>
+    </div>
+
+    <!-- スクロールインジケーター -->
+    <a href="#about" class="scroll-indicator" aria-label="下へスクロール">
+      <span>Scroll</span>
+      <div class="scroll-mouse">
+        <div class="scroll-mouse-dot"></div>
+      </div>
+    </a>
+  </section>
+
+  <!-- ===========================
+       コンセプト
+  =========================== -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="container">
+      <div class="about-grid">
+
+        <!-- テキスト -->
+        <div class="about-text reveal">
+          <span class="section-label">Our Concept</span>
+          <h2 class="section-title" id="about-title">
+            「愛 (Ai)」を込めた、<br>
+            グローバルとクリエイティブの融合。
+          </h2>
+          <div class="section-divider"></div>
+
+          <div style="margin-top: 2rem;">
+            <p>
+              私たちの社名にある「愛」は、代表・佐竹愛の名であると同時に、世界（Global）に対する愛、お客様に対する誠実な想いを意味しています。
+            </p>
+            <p>
+              急速なデジタル化が進む現代において、私たちは日本国内の優れた中古OA機器を世界へ届けることで、持続可能な循環型社会の構築をグローバルに支えています。それは資源を守り、新興国のデジタル基盤を支える「愛」の形です。
+            </p>
+            <p>
+              同時に、人々の心が求めているのは、数値やデータだけではない「感情の共有」です。TV・SNSなどの映像媒体を通じ、圧倒的なクオリティと心に響くストーリーを編集・提供することで、言葉の壁を超えた感動を紡ぎ出しています。
+            </p>
+          </div>
+
+          <div class="about-quote">
+            <div class="about-quote-name">
+              <small>合同会社愛グローバル 代表</small>
+              <strong>佐竹 愛</strong>
+            </div>
+            <div class="about-quote-phrase">
+              "Connecting global,<br>inspiring hearts."
+            </div>
+          </div>
+        </div>
+
+        <!-- ビジュアル -->
+        <div class="about-visual reveal reveal-delay-2">
+          <div class="about-ring about-ring--1" aria-hidden="true"></div>
+          <div class="about-ring about-ring--2" aria-hidden="true"></div>
+          <div class="about-visual-card">
+            <div class="about-visual-grid" aria-hidden="true"></div>
+            <div class="about-visual-core">
+              <div class="about-visual-icon">
+                <!-- infinity icon -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12c-2-2.5-4-4-6-4a4 4 0 0 0 0 8c2 0 4-1.5 6-4z"/><path d="M12 12c2 2.5 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.5-6 4z"/></svg>
+              </div>
+              <h3>循環と表現</h3>
+              <p>
+                中古OA機器が世界を「循環」し、<br>
+                映像が世界中の人々の「表現」とつながる。<br>
+                私たちの理念を体現するシンボル。
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       事業内容
+  =========================== -->
+  <section id="services" aria-labelledby="services-title">
+    <div class="container">
+
+      <div class="services-header reveal">
+        <span class="section-label section-label--indigo">Our Businesses</span>
+        <h2 class="section-title" id="services-title">事業のご紹介</h2>
+        <div class="section-divider"></div>
+        <p style="margin-top: 1.25rem;">
+          グローバルな貿易サービスと、ハイクオリティなメディア制作を軸に、<br>お客様の多角的なビジネスを強力に支援します。
+        </p>
+      </div>
+
+      <!-- 事業1：中古OA機器の輸出入 -->
+      <div id="service-trading" class="service-block">
+        <div class="service-visual reveal">
+          <div class="service-img-wrap">
+            <div class="service-img-overlay"></div>
+            <img
+              src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=800&q=80"
+              alt="グローバル貿易イメージ"
+              loading="lazy"
+              onerror="this.parentElement.style.background='#111827'"
+            >
+            <span class="service-img-badge service-img-badge--indigo">Global Distribution</span>
+          </div>
+        </div>
+
+        <div class="service-text reveal reveal-delay-2">
+          <div class="service-number">01</div>
+          <div class="service-line-group">
+            <div class="service-line service-line--indigo"></div>
+            <span class="service-tag service-tag--indigo">Business Line</span>
+          </div>
+          <h3 class="service-title">中古OA機器の輸出入事業</h3>
+          <p class="service-desc">
+            日本国内の高度なリペア技術や丁寧なクリーニングにより、新品同様の品質へと生まれ変わったプリンター・複合機・PCなどの中古OA機器をグローバルに輸出。アジア、中東、アフリカなど急速に情報化が進む新興国の発展を最前線で支えています。
+          </p>
+          <ul class="service-list">
+            <li>
+              <span class="service-list-icon service-list-icon--indigo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              安定したグローバルバイヤー・サプライヤーネットワーク
+            </li>
+            <li>
+              <span class="service-list-icon service-list-icon--indigo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              徹底した動作確認と、日本の高品質を誇るリフレッシュ基準
+            </li>
+            <li>
+              <span class="service-list-icon service-list-icon--indigo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              迅速な通関手続きと、安全かつ強固な国際物流管理
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 事業2：映像撮影と編集 -->
+      <div id="service-creative" class="service-block service-block--reverse">
+        <div class="service-text reveal">
+          <div class="service-number">02</div>
+          <div class="service-line-group">
+            <div class="service-line service-line--rose"></div>
+            <span class="service-tag service-tag--rose">Business Line</span>
+          </div>
+          <h3 class="service-title">映像撮影と編集事業</h3>
+          <p class="service-desc">
+            TV地上波番組の本格的な撮影クルーや動画編集から、SNS（TikTok・YouTube・Instagram）向けの縦型コンテンツまで、各プラットフォームに最適化した映像をプランニングからワンストップで制作します。機材の最新化と磨かれたセンスで、視聴者の目を惹きつけ離さないコンテンツを生み出します。
+          </p>
+          <ul class="service-list">
+            <li>
+              <span class="service-list-icon service-list-icon--rose">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              TV番組クオリティの撮影技術・シネマカメラ使用
+            </li>
+            <li>
+              <span class="service-list-icon service-list-icon--rose">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              最新のエンゲージメント分析に基づいたSNS特化型映像の編集
+            </li>
+            <li>
+              <span class="service-list-icon service-list-icon--rose">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              圧倒的なスピード感と、色彩を極限まで美しく整えるカラーグレーディング
+            </li>
+          </ul>
+        </div>
+
+        <div class="service-visual reveal reveal-delay-2">
+          <div class="service-img-wrap">
+            <div class="service-img-overlay"></div>
+            <img
+              src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=800&q=80"
+              alt="映像制作イメージ"
+              loading="lazy"
+              onerror="this.parentElement.style.background='#111827'"
+            >
+            <span class="service-img-badge service-img-badge--rose">Creative Video Studio</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===========================
+       強み
+  =========================== -->
+  <section id="strengths" aria-labelledby="strengths-title">
+    <div class="container">
+
+      <div class="strengths-header reveal">
+        <span class="section-label">Our Strengths</span>
+        <h2 class="section-title" id="strengths-title">合同会社愛グローバルの強み</h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="strengths-grid">
+
+        <div class="strength-card reveal">
+          <div class="strength-icon strength-icon--indigo">
+            <!-- network icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><line x1="12" y1="7" x2="5" y2="17"/><line x1="12" y1="7" x2="19" y2="17"/><line x1="5" y1="19" x2="19" y2="19"/></svg>
+          </div>
+          <h3>確かなグローバルルート</h3>
+          <p>
+            アジアやヨーロッパ等に築かれた現地バイヤーとの強固な信頼関係により、貿易トラブルを未然に防止。常に安定した需要と供給のチャンネルを維持しています。
+          </p>
+        </div>
+
+        <div class="strength-card reveal reveal-delay-2">
+          <div class="strength-icon strength-icon--rose">
+            <!-- zap icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h3>TV・SNSに精通する最新表現</h3>
+          <p>
+            従来の高品質な番組制作基準を維持しつつ、SNS特有の「バズる」演出手法や機敏な編集テンポを熟知。視聴者を飽きさせない設計でお客様を後押しします。
+          </p>
+        </div>
+
+        <div class="strength-card reveal reveal-delay-3">
+          <div class="strength-icon strength-icon--teal">
+            <!-- shield-check icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </div>
+          <h3>代表自ら手掛ける圧倒的コミット</h3>
+          <p>
+            佐竹愛代表をはじめとする少数精鋭のプロ集団だからこそできる、丁寧かつ迅速な対応力。お客様のご要望に対して極めて深い柔軟性を持ってコミットします。
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       企業概要
+  =========================== -->
+  <section id="company" aria-labelledby="company-title">
+    <div class="container">
+
+      <div class="company-header reveal">
+        <span class="section-label section-label--indigo">Company Overview</span>
+        <h2 class="section-title" id="company-title">企業概要</h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="company-card reveal">
+        <div class="company-card-header">
+          <h3>合同会社愛グローバル</h3>
+          <p>信頼を築き、世界の「価値」を届けるパートナー</p>
+        </div>
+
+        <div class="company-row">
+          <div class="company-row-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            会社名
+          </div>
+          <div class="company-row-value">
+            <strong>合同会社愛グローバル</strong>（Ai Global LLC）
+          </div>
+        </div>
+
+        <div class="company-row">
+          <div class="company-row-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            代表者
+          </div>
+          <div class="company-row-value">
+            <strong>佐竹 愛</strong>
+          </div>
+        </div>
+
+        <div class="company-row">
+          <div class="company-row-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            本社所在地
+          </div>
+          <div class="company-row-value">
+            <strong>〒222-0012</strong><br>
+            神奈川県横浜市港北区富士塚二丁目20番24号101
+          </div>
+        </div>
+
+        <div class="company-row">
+          <div class="company-row-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            事業内容
+          </div>
+          <div class="company-row-value">
+            <div class="company-biz-item">
+              <span class="company-biz-dot" style="background: var(--color-indigo);" aria-hidden="true"></span>
+              中古OA機器の輸出入
+            </div>
+            <div class="company-biz-item">
+              <span class="company-biz-dot" style="background: var(--color-rose);" aria-hidden="true"></span>
+              映像撮影と編集（TV・SNS等のプロモーション用素材等）
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       フッター
+  =========================== -->
+  <footer id="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <div class="footer-logo-mark">
+          <span>Ai</span>
+        </div>
+        <strong>合同会社愛グローバル</strong>
+      </div>
+      <p class="footer-copy">© 2026 Ai Global LLC. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ===========================
+       JavaScript
+  =========================== -->
+  <script>
+    // ---- ヘッダー：スクロールで背景を追加 ----
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    // ---- ハンバーガーメニュー ----
+    const hamburger   = document.getElementById('hamburger');
+    const mobileMenu  = document.getElementById('mobile-menu');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }
+
+    // ---- スクロールアニメーション（Intersection Observer） ----
+    const revealEls = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    revealEls.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
